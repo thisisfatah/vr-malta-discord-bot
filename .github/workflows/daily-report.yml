@@ -2,8 +2,6 @@ name: Daily Report Thread
 
 on:
   schedule:
-    # 01:00 UTC = 08:00 WIB, Senin-Jumat.
-    # GitHub kadang telat 5-30 menit di jam sibuk; itu normal.
     - cron: "0 1 * * 1-5"
   workflow_dispatch:
     inputs:
@@ -28,5 +26,5 @@ jobs:
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           FORCE: ${{ inputs.force && '1' || '0' }}
-          MESSAGE_TEXT: ${{ vars.MESSAGE_TEXT }}  # opsional, lihat PANDUAN.md
+          MESSAGE_TEXT: ${{ vars.MESSAGE_TEXT }}
         run: python3 report_bot.py
